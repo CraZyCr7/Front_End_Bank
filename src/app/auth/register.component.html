@@ -1,0 +1,158 @@
+<div class="register-page">
+  <div class="register-container">
+    <!-- Left Carousel Section -->
+    <div class="register-carousel-section">
+      <div class="carousel-wrapper">
+        <div class="carousel-slide" *ngFor="let slide of carouselSlides; let i = index" 
+             [class.active]="i === currentCarouselIndex">
+          <div class="carousel-content">
+            <div class="carousel-icon">{{ slide.icon }}</div>
+            <h3 class="carousel-title">{{ slide.title }}</h3>
+            <p class="carousel-description">{{ slide.description }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="carousel-indicators">
+        <button 
+          *ngFor="let slide of carouselSlides; let i = index"
+          type="button"
+          class="carousel-dot"
+          [class.active]="i === currentCarouselIndex"
+          (click)="setCarouselSlide(i)"
+          [attr.aria-label]="'Go to slide ' + (i + 1)">
+        </button>
+      </div>
+
+      <div class="carousel-features">
+        <div class="feature-item">
+          <span class="feature-check">✓</span>
+          <span>Zero balance account</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-check">✓</span>
+          <span>Instant account opening</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-check">✓</span>
+          <span>24/7 customer support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Section -->
+    <div class="register-form-section">
+      <div class="register-card">
+        <div class="register-header">
+          <h2 class="register-title">Create Your Account</h2>
+          <p class="register-subtitle">Join thousands of customers banking with us</p>
+        </div>
+
+        <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+        <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" class="register-form">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input 
+              class="form-control" 
+              formControlName="username" 
+              placeholder="Enter your username"
+              [class.is-invalid]="form.get('username')?.touched && form.get('username')?.invalid" />
+            <div *ngIf="form.get('username')?.touched && form.get('username')?.invalid" class="error-message">
+              Username required (min 3 characters)
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input 
+              type="email"
+              class="form-control" 
+              formControlName="email" 
+              placeholder="your.email@example.com"
+              [class.is-invalid]="form.get('email')?.touched && form.get('email')?.invalid" />
+            <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="error-message">
+              Please enter a valid email address
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Full Name <span class="optional">(optional)</span></label>
+            <input 
+              class="form-control" 
+              formControlName="fullName" 
+              placeholder="Enter your full name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="password-input-wrapper">
+              <input 
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control" 
+                formControlName="password" 
+                placeholder="Create a strong password"
+                [class.is-invalid]="form.get('password')?.touched && form.get('password')?.invalid" />
+              <button 
+                type="button"
+                class="password-toggle"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+                <span *ngIf="!showPassword">👁️</span>
+                <span *ngIf="showPassword">👁️‍🗨️</span>
+              </button>
+            </div>
+            <div *ngIf="form.get('password')?.touched && form.get('password')?.invalid" class="error-message">
+              Password must be at least 6 characters
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <div class="password-input-wrapper">
+              <input 
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                class="form-control" 
+                formControlName="confirmPassword" 
+                placeholder="Re-enter your password"
+                [class.is-invalid]="form.errors?.['passwordsMismatch'] && form.get('confirmPassword')?.touched" />
+              <button 
+                type="button"
+                class="password-toggle"
+                (click)="toggleConfirmPasswordVisibility()"
+                [attr.aria-label]="showConfirmPassword ? 'Hide password' : 'Show password'">
+                <span *ngIf="!showConfirmPassword">👁️</span>
+                <span *ngIf="showConfirmPassword">👁️‍🗨️</span>
+              </button>
+            </div>
+            <div *ngIf="form.errors?.['passwordsMismatch'] && form.get('confirmPassword')?.touched" class="error-message">
+              Passwords do not match
+            </div>
+          </div>
+
+          <button 
+            type="submit"
+            class="btn btn-primary register-submit" 
+            [disabled]="loading">
+            <span *ngIf="!loading">Create Account</span>
+            <span *ngIf="loading">Creating Account...</span>
+          </button>
+        </form>
+
+        <div class="register-footer">
+          <p class="register-footer-text">
+            Already have an account? 
+            <a routerLink="/auth/login" class="register-footer-link">Sign in here</a>
+          </p>
+          <p class="register-terms">
+            By creating an account, you agree to our 
+            <a href="#" class="register-footer-link">Terms & Conditions</a> 
+            and 
+            <a href="#" class="register-footer-link">Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,323 @@
+.account-details-page {
+  min-height: calc(100vh - 56px);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  padding: 2rem 1rem;
+}
+
+.details-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.back-button {
+  background: rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(148, 163, 184, 0.25);
+    border-color: rgba(148, 163, 184, 0.5);
+    color: #e2e8f0;
+  }
+}
+
+.details-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.details-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+
+  .card-header {
+    background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+    padding: 2rem;
+    color: white;
+
+    .account-number-display {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .account-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+
+      .summary-item {
+        .summary-label {
+          font-size: 0.85rem;
+          color: rgba(255, 255, 255, 0.75);
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          margin-bottom: 0.5rem;
+          font-weight: 600;
+        }
+
+        .summary-value {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: white;
+        }
+      }
+    }
+  }
+
+  .card-body {
+    padding: 2rem;
+  }
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.detail-item {
+  .detail-label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .detail-value {
+    font-size: 1.1rem;
+    color: #f1f5f9;
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  .detail-badge {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.2);
+    color: #86efac;
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+}
+
+.details-divider {
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  margin: 2rem 0;
+}
+
+.action-section {
+  margin-top: 2rem;
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+}
+
+.action-btn {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+    color: white;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(59, 130, 246, 0.5);
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+    }
+
+    &:active {
+      transform: translateY(-1px);
+    }
+  }
+
+  &.btn-secondary {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(59, 130, 246, 0.25);
+      border-color: rgba(59, 130, 246, 0.6);
+      color: #93c5fd;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.transaction-history {
+  margin-top: 2rem;
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .transaction-item {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .transaction-info {
+      .transaction-type {
+        color: #cbd5e1;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .transaction-date {
+        color: #64748b;
+        font-size: 0.85rem;
+      }
+    }
+
+    .transaction-amount {
+      font-weight: 700;
+      font-size: 1.1rem;
+
+      &.credit {
+        color: #86efac;
+      }
+
+      &.debit {
+        color: #fca5a5;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .details-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .details-title {
+    font-size: 1.5rem;
+  }
+
+  .details-card .card-header {
+    padding: 1.5rem;
+  }
+
+  .details-card .card-body {
+    padding: 1.5rem;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-section .action-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .account-details-page {
+    padding: 1rem 0.75rem;
+  }
+
+  .details-container {
+    padding: 0 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .details-title {
+    font-size: 1.25rem;
+  }
+
+  .details-card .card-header .account-summary {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .details-card .card-header {
+    padding: 1.25rem;
+  }
+
+  .details-card .card-body {
+    padding: 1.25rem;
+  }
+}

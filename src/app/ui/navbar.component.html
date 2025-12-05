@@ -1,0 +1,68 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo/Brand -->
+    <a routerLink="/" class="navbar-brand">
+      <span class="brand-icon">🏦</span>
+      <span class="brand-text">FinanceHub</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <ul class="navbar-nav">
+      <li class="nav-item" *ngIf="username()">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </a>
+      </li>
+      <li class="nav-item" *ngIf="username()">
+        <a routerLink="/accounts" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">🏦</span>
+          Accounts
+        </a>
+      </li>
+    </ul>
+
+    <!-- Right Side Actions -->
+    <div class="navbar-actions">
+      <!-- User Profile Dropdown -->
+      <div class="user-menu" *ngIf="username()">
+        <button class="user-button" (click)="toggleDropdown()">
+          <span class="user-avatar">👤</span>
+          <span class="user-name">{{ username() }}</span>
+          <span class="dropdown-arrow" [class.open]="dropdownOpen">▼</span>
+        </button>
+
+        <div class="dropdown-menu" *ngIf="dropdownOpen">
+          <a href="#" class="dropdown-item">
+            <span class="item-icon">⚙️</span>
+            Settings
+          </a>
+          <a href="#" class="dropdown-item">
+            <span class="item-icon">🔐</span>
+            Security
+          </a>
+          <a href="#" class="dropdown-item">
+            <span class="item-icon">❓</span>
+            Help
+          </a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout-btn" (click)="logout()">
+            <span class="item-icon">🚪</span>
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Auth Links for Non-Logged In Users -->
+      <div class="auth-links" *ngIf="!username()">
+        <a routerLink="/auth/login" class="nav-link-button login">
+          Login
+        </a>
+        <a routerLink="/auth/register" class="nav-link-button register">
+          Register
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+  

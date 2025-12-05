@@ -1,0 +1,27 @@
+<header class="top-nav">
+  <div class="nav-container">
+    <div class="brand">
+      <span class="brand-mark">BA</span>
+      <div class="brand-text">
+        <div class="brand-name">Banking App</div>
+        <div class="brand-tagline">Digital banking made simple</div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a *ngIf="!isLoggedIn" routerLink="/auth/login" routerLinkActive="active">Login</a>
+      <a *ngIf="!isLoggedIn" routerLink="/auth/register" routerLinkActive="active">Register Now</a>
+      <a *ngIf="isLoggedIn" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button *ngIf="isLoggedIn" type="button" class="support-btn" (click)="logout()">Logout</button>
+      <button *ngIf="!isLoggedIn" type="button" class="support-btn">Support</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>

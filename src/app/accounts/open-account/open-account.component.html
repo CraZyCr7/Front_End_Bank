@@ -1,0 +1,62 @@
+<div class="open-account-page">
+  <div class="open-account-container">
+    <div class="open-account-card">
+      <div class="open-account-header">
+        <h2 class="open-account-title">Open New Account</h2>
+        <p class="open-account-subtitle">Choose your account type and make an initial deposit</p>
+      </div>
+
+      <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+      <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="open-account-form">
+        <div class="form-group">
+          <label class="form-label">Account Type <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" formControlName="accountType" value="SAVINGS" />
+              <span class="radio-label">
+                <span class="radio-title">Savings Account</span>
+                <span class="radio-desc">Perfect for personal savings and daily transactions</span>
+              </span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" formControlName="accountType" value="CURRENT" />
+              <span class="radio-label">
+                <span class="radio-title">Current Account</span>
+                <span class="radio-desc">Ideal for business transactions and frequent operations</span>
+              </span>
+            </label>
+          </div>
+          <div *ngIf="form.get('accountType')?.touched && form.get('accountType')?.invalid" class="error-message">
+            Please select an account type
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Initial Deposit (₹) <span class="required">*</span></label>
+          <input 
+            type="number" 
+            class="form-control" 
+            formControlName="initialDeposit" 
+            placeholder="Enter amount (minimum ₹100)"
+            min="100"
+            [class.is-invalid]="form.get('initialDeposit')?.touched && form.get('initialDeposit')?.invalid" />
+          <div *ngIf="form.get('initialDeposit')?.touched && form.get('initialDeposit')?.invalid" class="error-message">
+            Minimum deposit is ₹100
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" [disabled]="loading">
+            {{ loading ? 'Opening Account...' : 'Open Account' }}
+          </button>
+          <button class="btn btn-outline" type="button" (click)="cancel()" [disabled]="loading">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+  
