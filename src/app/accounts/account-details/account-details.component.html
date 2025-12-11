@@ -1,0 +1,53 @@
+<div class="account-details-page">
+  <div class="details-container">
+    <div class="details-header">
+      <a routerLink="/accounts" class="back-button">← Back to My Accounts</a>
+      <h1 class="details-title">Account Details</h1>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="loading">
+      <p>Loading account details...</p>
+    </div>
+
+    <!-- Account Details Card -->
+    <div class="details-card" *ngIf="!loading && account">
+      <div class="card-header">
+        <p class="account-number-display">Account Number</p>
+        <div class="account-summary">
+          <div class="summary-item">
+            <span class="summary-value">{{ account.accountNumber }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Balance</span>
+            <span class="summary-value">₹{{ account.balance | number: '1.0-2' }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Status</span>
+            <span class="summary-value" style="text-transform: capitalize;">{{ account.status }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Account Type</span>
+            <span class="detail-value" style="text-transform: capitalize;">{{ account.accountType }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Status</span>
+            <span class="detail-badge">{{ account.status }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Currency</span>
+            <span class="detail-value">INR</span>
+          </div>
+        </div>
+
+        <div class="details-divider"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  

@@ -1,0 +1,45 @@
+<div class="accounts-page">
+  <div class="accounts-container">
+    <a routerLink="/dashboard" class="back-button">← Back to Dashboard</a>
+    
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Accounts</h1>
+        <p class="page-subtitle">Manage your banking accounts</p>
+      </div>
+      <button class="btn-open-account" routerLink="/accounts/open">+ Open New Account</button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="loading">
+      Loading your accounts
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && accounts.length === 0">
+      <div class="empty-icon">📭</div>
+      <p>No accounts found</p>
+      <button class="btn-open-account" routerLink="/accounts/open">Create Your First Account</button>
+    </div>
+
+    <!-- Accounts Grid -->
+    <div class="accounts-grid" *ngIf="!loading && accounts.length > 0">
+      <div *ngFor="let a of accounts" class="account-card">
+        <div class="card-header">
+          <h3 class="account-number">{{ a.accountNumber }}</h3>
+          <span class="account-status">Active</span>
+        </div>
+
+        <p class="account-type">{{ a.accountType }}</p>
+        <div class="account-balance">
+          <span class="currency">₹</span>{{ a.balance | number: '1.0-2' }}
+        </div>
+
+        <div class="card-footer">
+          <a routerLink="/accounts/{{ a.id }}" class="view-details-link">View Details →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  

@@ -1,0 +1,217 @@
+<div class="home-page">
+  <!-- Hero / Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-kicker">{{ currentSlide.kicker }}</div>
+        <h1>{{ currentSlide.title }}</h1>
+        <p class="subtitle">
+          {{ currentSlide.subtitle }}
+        </p>
+
+        <div class="hero-steps">
+          <div class="step-row">
+            <div class="step-icon">1</div>
+            <div class="step-text">
+              <div class="step-title">Search by city &amp; location</div>
+              <div class="step-subtitle">Discover properties that match your budget and preference.</div>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-icon">2</div>
+            <div class="step-text">
+              <div class="step-title">Check live listings</div>
+              <div class="step-subtitle">View details, photos and key project information.</div>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-icon">3</div>
+            <div class="step-text">
+              <div class="step-title">Apply for a home loan</div>
+              <div class="step-subtitle">Get an in‑principle decision and track your application online.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a routerLink="/auth/login" class="btn primary">{{ currentSlide.primaryCta }}</a>
+          <a routerLink="/auth/register" class="btn outline">{{ currentSlide.secondaryCta }}</a>
+        </div>
+        <div class="hero-status">
+          <span class="status-dot"></span>
+          <span class="status-text">Live rates and offers are refreshed in real‑time*</span>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="hero-card">
+          <h2>{{ currentSlide.cardTitle }}</h2>
+          <p class="hero-card-subtitle">
+            Tell us what you are looking for and we will help you get started.
+          </p>
+
+          <label class="field-label">Select loan type</label>
+          <select class="field-control">
+            <option>Housing Loan</option>
+            <option>Plot Loan</option>
+            <option>Home Renovation Loan</option>
+            <option>Top‑up on existing loan</option>
+          </select>
+
+          <label class="field-label">Select product</label>
+          <select class="field-control">
+            <option>New purchase</option>
+            <option>Balance transfer</option>
+            <option>Self‑construction</option>
+          </select>
+
+          <button class="btn primary apply-btn" type="button">
+            Apply Now
+          </button>
+
+          <button class="btn ghost more-link" type="button">
+            Explore more options
+          </button>
+        </div>
+      </aside>
+
+      <button class="hero-arrow" type="button" (click)="nextSlide()">
+        <span>&rsaquo;</span>
+      </button>
+    </div>
+
+    <div class="slide-tabs">
+      <button
+        *ngFor="let slide of slides; let i = index"
+        type="button"
+        class="slide-tab"
+        [class.active]="i === activeIndex"
+        (click)="setSlide(i)"
+      >
+        {{ slide.kicker }}
+      </button>
+    </div>
+  </section>
+
+  <!-- Trustworthy banking band -->
+  <section class="trust-band">
+    <div class="trust-container">
+      <div class="trust-heading">
+        <div class="trust-title-line">Trustworthy</div>
+        <div class="trust-title-line">Banking</div>
+      </div>
+      <p class="trust-copy">
+        Experience transparent and seamless banking with security at every step.
+      </p>
+    </div>
+  </section>
+
+  <!-- Credit cards / product strip -->
+  <section class="cards-section">
+    <div class="cards-container">
+      <header class="cards-header">
+        <h2>Choose Your Credit Card</h2>
+        <p>Pick a card that matches your lifestyle and spending pattern.</p>
+      </header>
+
+      <div class="cards-grid">
+        <article class="card-tile">
+          <div class="card-ribbon hot">Hot Selling</div>
+          <div class="card-name">Sapphiro</div>
+          <div class="card-tag">BEST FOR</div>
+          <div class="card-desc">Premium lifestyle offers with golf, lounges and entertainment benefits.</div>
+          <div class="card-meta">Lounge access | Golf rounds | Movie offers</div>
+          <div class="card-actions">
+            <button type="button" class="link-btn">APPLY</button>
+            <button type="button" class="link-btn">DETAILS</button>
+          </div>
+        </article>
+
+        <article class="card-tile">
+          <div class="card-ribbon exclusive">Exclusive Rewards</div>
+          <div class="card-name">Rubyx</div>
+          <div class="card-tag">BEST FOR</div>
+          <div class="card-desc">High-end lifestyle perks with travel and reward benefits.</div>
+          <div class="card-meta">Welcome vouchers | Golf access | Concierge support</div>
+          <div class="card-actions">
+            <button type="button" class="link-btn">APPLY</button>
+            <button type="button" class="link-btn">DETAILS</button>
+          </div>
+        </article>
+
+        <article class="card-tile">
+          <div class="card-ribbon popular">Popular</div>
+          <div class="card-name">Coral</div>
+          <div class="card-tag">BEST FOR</div>
+          <div class="card-desc">Everyday spends with movie, fuel and milestone rewards.</div>
+          <div class="card-meta">Movie offers | Fuel surcharge waiver | Rewards on spends</div>
+          <div class="card-actions">
+            <button type="button" class="link-btn">APPLY</button>
+            <button type="button" class="link-btn">DETAILS</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="cards-footer-row">
+        <button type="button" class="link-strong">EXPLORE ALL CREDIT CARDS</button>
+        <button type="button" class="link-muted">Looking for a business card? VIEW</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seamless mobile banking band -->
+  <section class="mobile-band">
+    <div class="mobile-container">
+      <div class="mobile-left">
+        <div class="mobile-title-line">Seamless Mobile</div>
+        <div class="mobile-title-line">Banking</div>
+        <p class="mobile-copy">
+          Scan and download our app to bank, pay and invest on the go.
+        </p>
+      </div>
+      <div class="mobile-right">
+        <div class="qr-placeholder">QR</div>
+        <div class="store-buttons">
+          <button type="button" class="store-btn">App Store</button>
+          <button type="button" class="store-btn">Google Play</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rich footer style strip -->
+  <section class="mega-footer">
+    <div class="mega-footer-inner">
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <a href="#">Contact us</a>
+        <a href="#">Report unauthorized transaction</a>
+        <a href="#">Service requests</a>
+        <a href="#">Complaints &amp; grievance redressal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ways to Bank</h4>
+        <a href="#">Digital banking</a>
+        <a href="#">Mobile banking</a>
+        <a href="#">Internet banking</a>
+        <a href="#">ATMs &amp; branches</a>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="#">Home loan EMI</a>
+        <a href="#">Personal loan EMI</a>
+        <a href="#">Fixed deposit</a>
+        <a href="#">Retirement</a>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <a href="#">Our bank</a>
+        <a href="#">Investor centre</a>
+        <a href="#">Media centre</a>
+        <a href="#">Careers</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+

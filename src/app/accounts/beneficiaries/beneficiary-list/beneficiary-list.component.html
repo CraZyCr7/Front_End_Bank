@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h3>My Beneficiaries</h3>
+
+  <button routerLink="/accounts/beneficiaries/add" class="btn btn-primary mb-3">
+    + Add Beneficiary
+  </button>
+
+  <div *ngIf="loading">Loading…</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table class="table table-bordered" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Account No.</th>
+        <th>IFSC</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let b of beneficiaries">
+        <td>{{ b.name }}</td>
+        <td>{{ b.accountNumber }}</td>
+        <td>{{ b.ifsc }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="confirmDelete(b.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

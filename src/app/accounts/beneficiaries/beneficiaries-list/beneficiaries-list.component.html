@@ -1,0 +1,142 @@
+<div class="beneficiaries-page">
+  <div class="beneficiaries-container">
+    <div class="beneficiaries-header">
+      <div class="header-content">
+        <h2 class="title">My Beneficiaries</h2>
+        <p class="subtitle">Manage your beneficiaries for quick transfers</p>
+      </div>
+      <button class="btn btn-primary" (click)="openAddForm()">
+        <span class="btn-icon">+</span> Add Beneficiary
+      </button>
+    </div>
+
+    <!-- Alerts -->
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading beneficiaries...</p>
+    </div>
+
+    <!-- Beneficiaries List -->
+    <div *ngIf="!loading && beneficiaries.length > 0" class="beneficiaries-list">
+      <div class="beneficiary-card" *ngFor="let ben of beneficiaries">
+        <div class="beneficiary-header-card">
+          <div class="beneficiary-info">
+            <h3 class="beneficiary-name">👤 {{ ben.beneficiaryName }}</h3>
+            <p class="account-number">{{ ben.accountNumber }}</p>
+          </div>
+          <button class="btn-delete" (click)="deleteBeneficiary(ben.id)" title="Delete">
+            🗑️
+          </button>
+        </div>
+        <div class="beneficiary-details">
+          <div class="detail-row">
+            <span class="detail-label">Bank:</span>
+            <span class="detail-value">{{ ben.bankName }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">IFSC:</span>
+            <span class="detail-value">{{ ben.ifsc }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && beneficiaries.length === 0" class="empty-state">
+      <div class="empty-icon">👥</div>
+      <h3>No Beneficiaries Yet</h3>
+      <p>Add a beneficiary to get started with quick transfers</p>
+      <button class="btn btn-primary" (click)="openAddForm()">
+        Add Your First Beneficiary
+      </button>
+    </div>
+
+    <!-- Add Beneficiary Modal -->
+    <div class="modal-overlay" *ngIf="showAddForm" (click)="closeAddForm()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Add New Beneficiary</h3>
+          <button class="close-btn" (click)="closeAddForm()">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div *ngIf="successMessage" class="alert alert-success">
+            {{ successMessage }}
+          </div>
+
+          <form (ngSubmit)="addBeneficiary()" class="beneficiary-form">
+            <div class="form-group">
+              <label class="form-label">Beneficiary Name <span class="required">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newBeneficiary.beneficiaryName"
+                name="beneficiaryName"
+                placeholder="e.g., Rohit Sharma"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Account Number <span class="required">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newBeneficiary.accountNumber"
+                name="accountNumber"
+                placeholder="e.g., SB-20251130-000201"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Bank Name <span class="required">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newBeneficiary.bankName"
+                name="bankName"
+                placeholder="e.g., MyBank"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">IFSC Code <span class="required">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="newBeneficiary.ifsc"
+                name="ifsc"
+                placeholder="e.g., HDFC0001234"
+                required
+              />
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="closeAddForm()">
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="submitting"
+              >
+                {{ submitting ? 'Adding...' : 'Add Beneficiary' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <button class="btn btn-outline back-btn" (click)="goBack()">
+      ← Back to Dashboard
+    </button>
+  </div>
+</div>

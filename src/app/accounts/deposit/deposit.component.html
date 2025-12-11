@@ -1,0 +1,105 @@
+<div class="deposit-page">
+  <div class="deposit-container">
+    <div class="deposit-card">
+      <div class="deposit-header">
+        <h2 class="deposit-title">Deposit Money</h2>
+        <p class="deposit-subtitle">Transfer funds to your account securely</p>
+      </div>
+
+      <!-- Alerts -->
+      <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+      <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+      <!-- Loading State -->
+      <div *ngIf="loadingAccounts" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading your accounts...</p>
+      </div>
+
+      <!-- Deposit Form -->
+      <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loadingAccounts" class="deposit-form">
+        <!-- Account Selection -->
+        <div class="form-group">
+          <label class="form-label">Select Account <span class="required">*</span></label>
+          <select 
+            id="selectedAccountId"
+            class="form-control" 
+            formControlName="selectedAccountId"
+          >
+            <option [ngValue]="null">-- Select your account --</option>
+            <option *ngFor="let a of accounts" [ngValue]="a.id">
+              {{ a.accountNumber }} ({{ a.accountType }}) - Balance: ₹{{ a.balance | number: '1.0-2' }}
+            </option>
+          </select>
+          <small class="form-hint">Select from your existing accounts</small>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <!-- Manual Account Number -->
+        <div class="form-group">
+          <label class="form-label">Account Number <span class="optional">(Optional)</span></label>
+          <input 
+            id="accountNumber"
+            type="text" 
+            class="form-control" 
+            formControlName="accountNumber" 
+            placeholder="Enter account number"
+          />
+          <small class="form-hint">Enter manually if not in the list above</small>
+        </div>
+
+        <!-- Amount -->
+        <div class="form-group">
+          <label class="form-label">Amount (₹) <span class="required">*</span></label>
+          <input 
+            id="amount"
+            type="number" 
+            class="form-control"
+            formControlName="amount" 
+            min="1" 
+            placeholder="Enter amount"
+            step="0.01"
+            [class.is-invalid]="form.get('amount')?.touched && form.get('amount')?.invalid"
+          />
+          <div *ngIf="form.get('amount')?.touched && form.get('amount')?.invalid" class="error-message">
+            Enter an amount greater than zero
+          </div>
+        </div>
+
+        <!-- Narration -->
+        <div class="form-group">
+          <label class="form-label">Description/Narration <span class="optional">(Optional)</span></label>
+          <textarea 
+            id="narration"
+            class="form-control" 
+            formControlName="narration"
+            placeholder="Add a note for this transaction"
+            rows="3"
+          ></textarea>
+          <small class="form-hint">This helps you track your deposit purpose</small>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            class="btn btn-primary"
+            [disabled]="submitting"
+          >
+            {{ submitting ? 'Processing...' : 'Deposit Now' }}
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-outline"
+            (click)="cancel()"
+            [disabled]="submitting"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+  

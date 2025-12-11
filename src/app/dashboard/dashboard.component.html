@@ -1,0 +1,107 @@
+<div class="dashboard-page">
+  <div class="dashboard-container">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+      <div class="header-content">
+        <h1 class="dashboard-title">Welcome back, {{ username || 'User' }}! 👋</h1>
+        <p class="dashboard-subtitle">Manage your finances from one secure dashboard</p>
+      </div>
+    </div>
+
+    <!-- Quick Stats Section -->
+    <div class="stats-section" *ngIf="!loading">
+      <div class="stat-card">
+        <span class="stat-label">Total Balance</span>
+        <span class="stat-value">₹{{ totalBalance | number: '1.0-0' }}</span>
+        <span class="stat-change positive">+2.5% this month</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Savings Account</span>
+        <span class="stat-value">₹{{ savingsBalance | number: '1.0-0' }}</span>
+        <span class="stat-change">Active</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Current Account</span>
+        <span class="stat-value">₹{{ currentBalance | number: '1.0-0' }}</span>
+        <span class="stat-change">Active</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">This Month Spending</span>
+        <span class="stat-value">₹{{ monthlySpending | number: '1.0-0' }}</span>
+        <span class="stat-change negative">-15% from last month</span>
+      </div>
+    </div>
+
+    <!-- Main Actions Section -->
+    <div class="actions-section">
+      <h2 class="section-title">Quick Actions</h2>
+      <div class="actions-grid">
+        <button class="action-card" (click)="depositMoney()">
+          <div class="action-icon">💰</div>
+          <span>Deposit Money</span>
+        </button>
+        <button class="action-card">
+          <div class="action-icon">📤</div>
+          <span>Transfer Funds</span>
+        </button>
+        <button class="action-card">
+          <div class="action-icon">📱</div>
+          <span>Pay Bills</span>
+        </button>
+        <button class="action-card" (click)="openBeneficiaries()">
+          <div class="action-icon">👥</div>
+          <span>Beneficiaries</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Features Grid Section -->
+    <div class="features-section">
+      <h2 class="section-title">Your Banking Services</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏦</div>
+          <h3>My Accounts</h3>
+          <p>View and manage all your accounts</p>
+          <a routerLink="/accounts" class="feature-link">Manage Accounts →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Cards</h3>
+          <p>Manage your credit and debit cards</p>
+          <a href="#" class="feature-link">View Cards →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Transactions</h3>
+          <p>Track your recent transactions</p>
+          <a href="#" class="feature-link">View Transactions →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Investments</h3>
+          <p>Monitor your investment portfolio</p>
+          <a href="#" class="feature-link">View Investments →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Security</h3>
+          <p>Manage your security settings</p>
+          <a href="#" class="feature-link">Security Settings →</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📞</div>
+          <h3>Support</h3>
+          <p>Get help from our support team</p>
+          <a href="#" class="feature-link">Contact Support →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  
